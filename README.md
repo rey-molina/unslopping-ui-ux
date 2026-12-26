@@ -1,8 +1,15 @@
 # Unslopping UI-UX
 
-A Claude Code skill that cleans up web interfaces that look AI-generated: too many badges, glows and slogans, uneven gaps, mismatched corners. It keeps your brand, removes the noise, then fixes what's missing: empty states, forms, keyboard access and more.
+A skill for Claude Code and other AI agents that cleans up web interfaces that look AI-generated: too many badges, glows and slogans, uneven gaps, mismatched corners. It keeps your brand, removes the noise, then fixes what's missing: empty states, forms, keyboard access and more.
 
 ## See the difference
+
+![The example dashboard before and after: the camera closes in on each section and labels what was wrong and what changed](assets/demo.webp)
+
+[Watch it as a video](assets/demo.mp4) (40 seconds, can be paused).
+
+<details>
+<summary>Compare the still screenshots</summary>
 
 The same dashboard, before and after rules 1-24.
 
@@ -20,6 +27,8 @@ On a phone, the old version scrolls sideways by 215px. The new one stacks.
   <img src="examples/before-phone.png" alt="Before on a phone: cards run off the side of the screen" width="49%" align="top">
   <img src="examples/after-phone.png" alt="After on a phone: cards in two columns, then stacked" width="31%" align="top">
 </p>
+
+</details>
 
 ## How much it improves
 
@@ -56,13 +65,25 @@ flowchart TD
 
 ## Install
 
-Copy this folder into your skills folder:
+One command, for Claude Code and other agents. It needs [Node.js](https://nodejs.org):
 
 ```bash
-cp -r unslopping-ui-ux ~/.claude/skills/
+npx skills add rey-molina/unslopping-ui-ux -g
 ```
 
-Then ask Claude Code something like "unslop this dashboard", or type `/unslopping-ui-ux`.
+It asks which agents to install for. Leave out `-g` to add the skill to the current project only. To choose up front, add `-a claude-code`, `-a codex`, `-a cursor`, `-a gemini-cli` or `-a opencode`.
+
+Without Node.js, clone it into your agent's skills folder:
+
+```bash
+# Claude Code
+git clone https://github.com/rey-molina/unslopping-ui-ux.git ~/.claude/skills/unslopping-ui-ux
+
+# Codex, Cursor, Gemini CLI, OpenCode and others that read ~/.agents/skills
+git clone https://github.com/rey-molina/unslopping-ui-ux.git ~/.agents/skills/unslopping-ui-ux
+```
+
+Then ask your agent something like "unslop this dashboard". In Claude Code you can also type `/unslopping-ui-ux`.
 
 ## What is inside
 
