@@ -68,7 +68,7 @@ flowchart TD
 One command, for Claude Code and other agents. It needs [Node.js](https://nodejs.org):
 
 ```bash
-npx skills add rey-molina/unslopping-ui-ux -g
+npx skills@1.12.2 add rey-molina/unslopping-ui-ux -g
 ```
 
 It asks which agents to install for. Leave out `-g` to add the skill to the current project only. To choose up front, add `-a claude-code`, `-a codex`, `-a cursor`, `-a gemini-cli` or `-a opencode`.
@@ -84,6 +84,21 @@ git clone https://github.com/rey-molina/unslopping-ui-ux.git ~/.agents/skills/un
 ```
 
 Then ask your agent something like "unslop this dashboard". In Claude Code you can also type `/unslopping-ui-ux`.
+
+## Security check
+
+> [!TIP]
+> **Risk score: 7/100, "safe"** (lower is better)
+>
+> Scanned with [SkillSpector](https://github.com/NVIDIA/skillspector), NVIDIA's open-source scanner for agent skills, on 26 December 2026 (v2.13.9, static scan).
+
+It raised one medium finding: the skill does not declare which tools it uses. `scan.py` reads the files in the folder you give it and writes nothing. Neither script goes online or runs other commands.
+
+**We recommend running your own scan before you install this or any other skill.** This result is our own scan, not an approval by NVIDIA, and the score can change with new versions. With [SkillSpector installed](https://github.com/NVIDIA/skillspector#installation), run:
+
+```bash
+skillspector scan https://github.com/rey-molina/unslopping-ui-ux --no-llm
+```
 
 ## What is inside
 

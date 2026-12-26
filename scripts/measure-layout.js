@@ -34,7 +34,7 @@
       if (sharedY > 20 && dx > 0 && dx < 100 && !between(a.box.right, a.box.top, b.box.left, a.box.bottom)) {
         across.push(px(dx));
         const off = px(a.box.bottom - b.box.bottom);
-        if (Math.abs(a.box.top - b.box.top) < 2 && Math.abs(off) > 1) uneven.push(`${name(a.el)} and ${name(b.el)} end ${Math.abs(off)}px apart`);
+        if (Math.abs(a.box.top - b.box.top) < 2 && Math.abs(off) > 1) uneven.push(name(a.el) + ' and ' + name(b.el) + ' end ' + Math.abs(off) + 'px apart');
       }
       if (sharedX > 20 && dy > 0 && dy < 100 && !between(a.box.left, a.box.bottom, a.box.right, b.box.top)) down.push(px(dy));
     }
@@ -54,11 +54,11 @@
 
   const gaps = uniq([...across, ...down]);
   const problems = [];
-  if (gaps.length > 1) problems.push(`Rule 11: ${gaps.length} different gaps between cards: ${gaps.join(', ')}px`);
-  if (details.radii.length > 1) problems.push(`Rule 15: cards use ${details.radii.length} corner sizes: ${details.radii.join(', ')}px`);
-  if (titleX !== null && cardX !== null && Math.abs(titleX - cardX) > 1) problems.push(`Rule 13: the title starts at ${titleX}px and the cards at ${cardX}px`);
-  if (uneven.length) problems.push(`Rule 14: ${uneven.join('; ')}`);
-  if (details.textSizes.length > 8) problems.push(`Rule 17: ${details.textSizes.length} text sizes on one page: ${details.textSizes.join(', ')}px`);
-  if (details.overflow > 0) problems.push(`The page scrolls sideways by ${details.overflow}px`);
+  if (gaps.length > 1) problems.push('Rule 11: ' + gaps.length + ' different gaps between cards: ' + gaps.join(', ') + 'px');
+  if (details.radii.length > 1) problems.push('Rule 15: cards use ' + details.radii.length + ' corner sizes: ' + details.radii.join(', ') + 'px');
+  if (titleX !== null && cardX !== null && Math.abs(titleX - cardX) > 1) problems.push('Rule 13: the title starts at ' + titleX + 'px and the cards at ' + cardX + 'px');
+  if (uneven.length) problems.push('Rule 14: ' + uneven.join('; '));
+  if (details.textSizes.length > 8) problems.push('Rule 17: ' + details.textSizes.length + ' text sizes on one page: ' + details.textSizes.join(', ') + 'px');
+  if (details.overflow > 0) problems.push('The page scrolls sideways by ' + details.overflow + 'px');
   return { problems, details };
 })();
