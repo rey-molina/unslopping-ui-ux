@@ -16,7 +16,7 @@ Keep the product's own brand, colors, fonts and framework. This is a cleanup, no
 1. **See it.** Open the real screens at 1440px and 390px with realistic data: long names, many rows, negative numbers, a failed item, an empty account. Thin demo data hides most problems.
 2. **Scan the code:** `python3 scripts/scan.py <folder>` lists decoration and counts how many radii, gaps and text sizes are in use.
 3. **Measure each screen:** run `scripts/measure-layout.js` in the browser console (or through a browser tool). It reports gaps, corners, left edges and cards that end at different heights. Trust the numbers over your eye.
-4. **Delete** (rules 1-10 and 47-49), then **align** (11-18), **fix the data display** (19-24), **cover states, forms and access** (35-46, 50-52), and only then **refine the interaction** (25-34).
+4. **Delete** (rules 1-10 and 47-49), then **align** (11-18, 53-55), **fix the data display** (19-24), **cover states, forms and access** (35-46, 50-52, 59-62), and only then **refine the interaction** (25-34, 56-58).
 5. **Critique your own result and delete once more.**
 6. **Verify:** measure again, click through the main flows with mouse and keyboard, check the phone size (and dark mode, if there is one), run the project's tests.
 
@@ -26,7 +26,7 @@ Report what changed per screen, and list separately anything you noticed but did
 
 | # | Rule | Do this |
 |---|------|---------|
-| 1 | No decoration as design | Remove glows, color gradients and blurred blobs. Flat surfaces. A thin border on cards, a shadow only on things that float |
+| 1 | No decoration as design | Remove glows, color gradients and blurred blobs. Flat surfaces. A soft neutral shadow sets cards apart, not a border; things that float get a deeper one. In dark mode, where shadows fade, use a lighter card surface. Keep a transparent 1px border so forced-colors mode still draws the edge |
 | 2 | No colored left borders | Show state with text or a small icon |
 | 3 | No eyebrow labels | The heading is enough: no small caps line above it |
 | 4 | No text that repeats | If the subtitle restates the title, delete it. One title per page |
@@ -49,8 +49,11 @@ Report what changed per screen, and list separately anything you noticed but did
 | 16 | One sidebar inset | Logo, icons, section labels and avatar share one line; so do all the labels |
 | 17 | A short type scale | About six sizes. Sentence case. Bold only for the thing you look for first |
 | 18 | One accent color | It marks the main action and the current page. Neutrals do the rest |
+| 53 | Center by eye | An icon that measures centered can look off (a play triangle, an arrow). Nudge the icon, never the box |
+| 54 | Headings break evenly | `text-wrap: balance` on headings, so no word is left alone |
+| 55 | Space shows what belongs together | Inside a card, a label sits closer to its own field than to the next group |
 
-Put these in design tokens (`--gutter`, `--card-pad`, `--radius-*`) so the next page gets them for free.
+Put these in design tokens (`--gutter`, `--card-pad`, `--radius-*`, `--shadow-*`) so the next page gets them for free.
 
 ## Show data
 
@@ -79,8 +82,11 @@ Motion is allowed when it answers a question: where did this come from, where di
 | 32 | Protect what can't be undone | Offer undo when possible. If not, ask first or use hold-to-delete with a keyboard equivalent |
 | 33 | Toasts stack | Several messages become one pile that opens on hover and focus, not a wall |
 | 34 | Hover is forgiving | A submenu survives a diagonal move toward it. Tooltips wait once, then the neighbors show at once |
+| 56 | A press is felt | Buttons shrink slightly while pressed (`:active`, about 97%) |
+| 57 | Direction has meaning | If steps or pages slide, forward goes left and back goes right (mirrored for right-to-left) |
+| 58 | Dragged items snap | Near a valid spot, the item settles into it, and the spot is visible before release |
 
-Limits: 150-300ms, once, never blocking input. Prefer `transform` and `opacity`. Turn it off under `prefers-reduced-motion`.
+Limits: 150-300ms, once, never blocking input. Prefer `transform` and `opacity`. Ease out: start fast, end slow. Turn it off under `prefers-reduced-motion`.
 
 Skip by default: text that decodes letter by letter, rolling digits, staggered entrances, theme wipes, stretchy scrolling, 3D carousels. They suit a launch page, not a screen someone uses every day.
 
@@ -91,9 +97,10 @@ Skip by default: text that decodes letter by letter, rolling digits, staggered e
 | # | Rule | Do this |
 |---|------|---------|
 | 35 | No blank dead ends | Empty, no-results and error states say why and offer the next step |
-| 36 | Loading keeps the shape | Skeletons match the final layout. A busy button keeps its label and adds a spinner |
+| 36 | Loading keeps the shape | Skeletons match the final layout. A busy button keeps its width and label and adds a spinner, or reads "Saving" then "Saved" in place |
 | 37 | The URL holds the view | Filters, tab and page number survive reload and sharing. Active filters are visible and removable |
 | 38 | Long text is expected | Wrap or truncate without breaking the layout, and keep the full value reachable |
+| 59 | A cut list looks cut | Fade the edge only while there is more to scroll. It is a hint, not decoration (rule 1) |
 
 ## Forms
 
@@ -103,6 +110,8 @@ Skip by default: text that decodes letter by letter, rolling digits, staggered e
 | 40 | Let the device help | Correct `type`, `inputmode` and `autocomplete`. Never block paste. 16px inputs on phones |
 | 41 | A failed submit loses nothing | Keep what was typed and focus the first error |
 | 42 | Respect the typing | Never ask for the same thing twice. Warn before losing unsaved changes |
+| 60 | Errors wait their turn | Check a field when the person leaves it, not while typing. Clear the message as soon as it is fixed |
+| 61 | Accept any format | Take spaces and dashes in phone and card numbers, then clean them up |
 
 ## Access
 
@@ -112,6 +121,7 @@ Skip by default: text that decodes letter by letter, rolling digits, staggered e
 | 44 | Keyboard does everything | Esc closes, focus returns to where it was, sticky bars never hide it |
 | 45 | Dragging is optional | Anything draggable also works by click or tap |
 | 46 | Don't fight the browser | Never disable zoom. Headings go in order. Each page has its own title |
+| 62 | Edge controls reach the edge | A control pinned to a screen edge or corner is clickable right up to it, with no dead strip |
 
 ## More to delete
 
@@ -126,8 +136,8 @@ Skip by default: text that decodes letter by letter, rolling digits, staggered e
 | # | Rule | Do this |
 |---|------|---------|
 | 50 | Dark mode is checked | If there is one, check every screen in both and set `color-scheme` |
-| 51 | Format for the reader | Dates, numbers and money follow the user's locale |
-| 52 | Keep it light | Images have set dimensions and lazy-load below the fold. Page or virtualize long lists |
+| 51 | Format for the reader | Dates, numbers and money follow the user's locale. Long card and account numbers show in groups (usually four) |
+| 52 | Keep it light | Images have set dimensions and lazy-load below the fold. Page or virtualize long lists. A tiny blurred placeholder can hold a large image until it arrives |
 
 ## Always
 
@@ -166,5 +176,5 @@ Skip by default: text that decodes letter by letter, rolling digits, staggered e
 - **Judging spacing by eye.** 16 and 24 look alike in a screenshot. Measure.
 - **Removing meaning with the decoration.** Color that carried a state needs a word in its place.
 - **Trusting utility classes blindly.** Purged CSS builds drop unused classes, so a new one may do nothing. Check it on screen.
-- **Polishing before deleting.** Motion on a cluttered screen is more clutter. Rules 25-34 come last.
+- **Polishing before deleting.** Motion on a cluttered screen is more clutter. Rules 25-34 and 56-58 come last.
 - **Overriding the brand.** If the project's style guide conflicts with a rule, say so and ask.
