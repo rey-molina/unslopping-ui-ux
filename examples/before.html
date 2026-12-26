@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px system-ui, sans-serif; color: #1f1b2e; background: linear-gradient(135deg, #f5f3ff, #fdf2f8); }
+  main { max-width: 1100px; margin: 0 auto; padding: 30px 34px; }
+  .eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #7c3aed; }
+  h1 { margin: 4px 0 2px 6px; font-size: 33px; }
+  .sub { margin: 0 0 28px 6px; font-size: 17px; color: #6b6880; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-bottom: 31px; }
+  .card { padding: 18px; background: #fff; box-shadow: 0 0 40px rgba(124, 58, 237, .25); }
+  .kpis .card { border-left: 4px solid #7c3aed; border-radius: 10px; }
+  .kpis .card:nth-child(2) { border-radius: 22px; }
+  .kpis b { display: block; margin: 6px 0; font-size: 26px; }
+  .badge { padding: 2px 8px; border-radius: 6px; font-size: 10px; background: #ede9fe; color: #6d28d9; }
+  .row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 29px; align-items: start; }
+  .row .card { border-radius: 16px; }
+  .row h3 { margin: 0 0 12px; font-size: 19px; }
+  .bars { display: flex; align-items: flex-end; gap: 12px; height: 150px; }
+  .bars i { flex: 1; border-radius: 5px 5px 0 0; background: linear-gradient(#a78bfa, #7c3aed); }
+  .live { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: .3; } }
+  .item { padding: 11px 0; font-size: 14px; border-top: 1px solid #eee; }
+  button { padding: 12px 20px; border: 0; border-radius: 12px; font-size: 16px; color: #fff; background: linear-gradient(90deg, #7c3aed, #ec4899); }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Invoice overview</div>
+  <h1>Welcome back, Sam 👋</h1>
+  <p class="sub">Seamlessly manage all your invoices in one place.</p>
+  <section class="kpis">
+    <div class="card">💰 Total Billed<b>$48,290.00</b><span class="badge">ACTIVE</span></div>
+    <div class="card">📄 Invoices Sent<b>38</b><span class="badge">ACTIVE</span></div>
+    <div class="card">✅ Paid On Time<b>94%</b><span class="badge">HEALTHY</span></div>
+    <div class="card">⚠️ Overdue<b>3</b><span class="badge">WARNING</span></div>
+  </section>
+  <section class="row">
+    <div class="card">
+      <h3>📈 Billing Performance <span class="live"></span></h3>
+      <div class="bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:88%"></i></div>
+    </div>
+    <div class="card">
+      <h3>🔥 Overdue Invoices</h3>
+      <div class="item">Harbour Lofts <span class="badge">PENDING</span> $1,800.00</div>
+      <div class="item">Willow Court <span class="badge">PENDING</span> $640.00</div>
+      <div class="item">Elm Row <span class="badge">PENDING</span> $310.00</div>
+      <p>Take your collections to the next level.</p>
+      <button>Submit</button>
+    </div>
+  </section>
+</main>
+</body>
+</html>

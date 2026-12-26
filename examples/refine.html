@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refine</title>
+<style>
+  :root { --ink: #1f1b2e; --muted: #625f75; --line: #e7e5ef; --accent: #6d28d9; --danger: #b91c1c; --radius-card: 16px; --radius-control: 12px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.5 system-ui, sans-serif; color: var(--ink); background: #f7f6fa; }
+  main { max-width: 480px; margin: 0 auto; padding: 24px; }
+  h1 { margin: 0 0 24px; font-size: 28px; line-height: 1.2; }
+  .card { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-card); background: #fff; }
+  .bar { display: flex; justify-content: space-between; margin-bottom: 16px; }
+  button { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: var(--radius-control); font: 600 14px system-ui, sans-serif; color: inherit; background: #fff; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* 25: outer 16 - padding 4 = inner 12 */
+  .tabs { display: flex; padding: 4px; border-radius: var(--radius-card); background: #efedf5; }
+  .tabs button { position: relative; isolation: isolate; border: 0; border-radius: var(--radius-control); background: none; }
+  /* 27: the background is its own layer, so it can slide */
+  .tabs [aria-pressed="true"]::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: #fff; transform-origin: left; }
+  .count { display: inline-block; font-variant-numeric: tabular-nums; }
+
+  /* 26: the menu grows from the corner that touches its button; menu 12 - padding 4 = item 8 */
+  .menu { position: relative; }
+  .menu div { position: absolute; top: calc(100% + 8px); right: 0; z-index: 1; width: 160px; padding: 4px; border: 1px solid var(--line); border-radius: var(--radius-control); background: #fff; transform-origin: top right; animation: grow .16s ease-out; }
+  .menu div[hidden] { display: none; }
+  .menu div button { width: 100%; border: 0; border-radius: 8px; text-align: left; }
+  @keyframes grow { from { opacity: 0; scale: .97; } }
+
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--line); }
+  form { margin-top: 24px; }
+  label { display: block; font-weight: 600; }
+  form div { display: flex; gap: 8px; }
+  input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid #8b879c; border-radius: var(--radius-control); font: inherit; }
+  [aria-invalid="true"] { border-color: var(--danger); }
+  form p { min-height: 21px; margin: 4px 0 0; color: var(--danger); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Invoices</h1>
+  <section class="card">
+    <div class="bar">
+      <div class="tabs">
+        <button aria-pressed="true">Open <span class="count" id="open">3</span></button>
+        <button aria-pressed="false">Paid <span class="count" id="paid">0</span></button>
+      </div>
+      <div class="menu">
+        <button aria-expanded="false" aria-controls="export">Export</button>
+        <div id="export" hidden><button>Excel</button><button>PDF</button></div>
+      </div>
+    </div>
+    <ul id="list-open">
+      <li>Harbour Lofts <button>Mark as paid</button></li>
+      <li>Willow Court <button>Mark as paid</button></li>
+      <li>Elm Row <button>Mark as paid</button></li>
+    </ul>
+    <ul id="list-paid" hidden></ul>
+    <form novalidate>
+      <label for="code">Discount code</label>
+      <div><input id="code" aria-describedby="code-error" autocomplete="off"><button>Apply code</button></div>
+      <p id="code-error" role="alert"></p>
+    </form>
+  </section>
+</main>
+<script>
+  const $ = s => document.querySelector(s);
+  // One place decides if anything moves
+  const move = (el, frames, options) => matchMedia('(prefers-reduced-motion: reduce)').matches ? null : el.animate(frames, { duration: 240, easing: 'ease-out', ...options });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) $('#export').style.animation = 'none';
+
+  // 27: slide the background from the previous tab
+  const tabs = [...document.querySelectorAll('.tabs button')];
+  tabs.forEach((tab, i) => tab.onclick = () => {
+    const before = tabs.find(t => t.ariaPressed === 'true');
+    if (before === tab) return;
+    const a = before.getBoundingClientRect(), b = tab.getBoundingClientRect();
+    before.ariaPressed = 'false'; tab.ariaPressed = 'true';
+    $('#list-open').hidden = i === 1; $('#list-paid').hidden = i === 0;
+    move(tab, { transform: [`translateX(${a.left - b.left}px) scaleX(${a.width / b.width})`, 'none'] }, { pseudoElement: '::before' });
+  });
+
+  // 26
+  const trigger = $('.menu > button'), menu = $('#export');
+  const toggle = open => { menu.hidden = !open; trigger.ariaExpanded = String(open); };
+  trigger.onclick = () => toggle(menu.hidden);
+  document.addEventListener('click', e => { if (!e.target.closest('.menu > button')) toggle(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { toggle(false); trigger.focus(); } });
+
+  // 28 + 29: counters change now; a lifeless copy fades and closes the gap
+  $('#list-open').onclick = e => {
+    const row = e.target.closest('button')?.parentElement;
+    if (!row) return;
+    const height = row.offsetHeight + 'px', ghost = row.cloneNode(true);
+    ghost.inert = true; ghost.style.overflow = 'hidden';
+    row.replaceWith(ghost);
+    const run = move(ghost, [{ height, opacity: 1 }, { height, opacity: 0, offset: .4 }, { height: 0, paddingBlock: 0, opacity: 0 }]);
+    run ? run.onfinish = () => ghost.remove() : ghost.remove();
+    row.querySelector('button').remove();
+    $('#list-paid').append(row);
+    $('#open').textContent--; $('#paid').textContent++;
+    move($('#paid'), { transform: ['scale(1)', 'scale(1.3)', 'scale(1)'] });
+  };
+
+  // 30: words beside the field, one shake
+  $('form').onsubmit = e => {
+    e.preventDefault();
+    const input = $('#code');
+    input.ariaInvalid = 'true';
+    $('#code-error').textContent = input.value ? 'That code has expired.' : 'Type a code first.';
+    move(input, { transform: ['none', 'translateX(-5px)', 'translateX(5px)', 'translateX(-5px)', 'none'] }, { duration: 300 });
+    input.focus();
+  };
+</script>
+</body>
+</html>

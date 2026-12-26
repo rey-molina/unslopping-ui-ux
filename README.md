@@ -1,0 +1,101 @@
+# Unslopping UI-UX
+
+A Claude Code skill that cleans up web interfaces that look AI-generated: too many badges, glows and slogans, uneven gaps, mismatched corners. It keeps your brand, removes the noise, then fixes what's missing: empty states, forms, keyboard access and more.
+
+## See the difference
+
+The same dashboard, before and after rules 1-24.
+
+**Before:** gradients, emoji, a badge on every card, a slogan and a "Submit" button.
+
+![Dashboard before: gradients, emoji, badges on every card and uneven spacing](examples/before.png)
+
+**After:** one title, even cards, one accent color, a button that says what it does.
+
+![Dashboard after: one title, even cards, one accent color](examples/after.png)
+
+On a phone, the old version scrolls sideways by 215px. The new one stacks.
+
+<p>
+  <img src="examples/before-phone.png" alt="Before on a phone: cards run off the side of the screen" width="49%" align="top">
+  <img src="examples/after-phone.png" alt="After on a phone: cards in two columns, then stacked" width="31%" align="top">
+</p>
+
+## How much it improves
+
+<img src="assets/chart-before-after.svg" alt="Before to after: slop findings 15 to 0, text sizes 9 to 3, layout problems 5 to 0, card gaps 3 to 1, corner sizes 3 to 1" width="420">
+
+These numbers come from the bundled scripts run on the two example pages. They show what the skill measures, not a promise for your app.
+
+## What it can do
+
+<img src="assets/chart-rules.svg" alt="52 rules: delete 13, refine 10, align 8, data 6, states 4, forms 4, access 4, theme and speed 3" width="420">
+
+| Area (rules) | What you get |
+|--------------|--------------|
+| **Delete the noise** (1-10, 47-49) | A screen that says less: no glows, eyebrow labels, emoji icons or cards inside cards |
+| **Align to one grid** (11-18) | Even spacing and corners: one gutter, one inner padding, one left edge |
+| **Show data honestly** (19-24) | Numbers you can trust: no half-month comparisons, one axis per chart |
+| **Refine the interaction** (25-34) | Motion that explains: menus grow from their button, errors point at the field |
+| **States** (35-38) | No dead ends: empty, loading and error screens say what to do next |
+| **Forms** (39-42) | Less retyping: visible labels, right keyboard, nothing lost on a failed submit |
+| **Access** (43-46) | Works for more people: keyboard, zoom, color that isn't the only signal |
+| **Theme, formats, speed** (50-52) | Holds up in real use: dark mode, local dates and money, light lists |
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[Look, scan and measure] --> B[Delete the noise]
+    B --> C[Align and fix the data]
+    C --> D[States, forms, access, motion]
+    D --> E{Measures clean<br>and flows work?}
+    E -- no --> B
+    E -- yes --> F[Report what changed]
+```
+
+## Install
+
+Copy this folder into your skills folder:
+
+```bash
+cp -r unslopping-ui-ux ~/.claude/skills/
+```
+
+Then ask Claude Code something like "unslop this dashboard", or type `/unslopping-ui-ux`.
+
+## What is inside
+
+| File | What it does |
+|------|--------------|
+| `SKILL.md` | The workflow and all 52 rules |
+| `scripts/scan.py` | Lists decoration in your code and counts radii, gaps and text sizes. Python 3, nothing to install |
+| `scripts/measure-layout.js` | Paste it in the browser console to measure gaps, corners and alignment on the page |
+| `examples/before.html`, `after.html` | The same dashboard, before and after |
+| `examples/refine.html` | A working page with the interaction rules 25-30 |
+
+The tools also work without Claude:
+
+```bash
+python3 scripts/scan.py path/to/your/app
+```
+
+Add `--strict` to make it exit with an error when it finds something, for example in CI. Findings are hints, not verdicts.
+
+## Credits
+
+The first rules are paraphrased from these videos and adjusted while fixing a real app:
+
+- [How to unslop your UI, part 1](https://x.com/gkurttech/status/2136014514784989589) and [part 2](https://x.com/gkurttech/status/2136422260567314558) by @gkurttech
+- [Dashboard spacing and design](https://x.com/amananimates/status/2136448897799327762) by @amananimates
+- [25 UI details](https://x.com/guanmo_ai/status/2136382942633209987), shared by @guanmo_ai, made by Luckforest
+
+Rules 35-52 draw on:
+
+- [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) by Vercel
+- [What's new in WCAG 2.2](https://w3.org/WAI/standards-guidelines/wcag/new-in-22/) by W3C
+- [Vibe-coded UI checklist](https://standoutmcp.io/guides/fix-vibe-coded-ui-checklist) by StandoutMCP
+
+## License
+
+[MIT](LICENSE)
