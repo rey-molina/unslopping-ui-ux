@@ -16,7 +16,7 @@ Keep the product's own brand, colors, fonts and framework. This is a cleanup, no
 1. **See it.** Open the real screens at 1440px and 390px with realistic data: long names, many rows, negative numbers, a failed item, an empty account. Thin demo data hides most problems.
 2. **Scan the code:** `python3 scripts/scan.py <folder>` lists decoration and counts how many radii, gaps and text sizes are in use.
 3. **Measure each screen:** run `scripts/measure-layout.js` in the browser console (or through a browser tool). It reports gaps, corners, left edges and cards that end at different heights. Trust the numbers over your eye.
-4. **Delete** (rules 1-10 and 47-49), then **align** (11-18, 53-55), **fix the data display** (19-24), **cover states, forms and access** (35-46, 50-52, 59-62), and only then **refine the interaction** (25-34, 56-58).
+4. **Delete** (rules 1-10, 47-49 and 63-65), then **align** (11-18, 53-55), **fix the data display** (19-24, 66), **cover states, forms and access** (35-46, 50-52, 59-62), and only then **refine the interaction** (25-34, 56-58).
 5. **Critique your own result and delete once more.**
 6. **Verify:** measure again, click through the main flows with mouse and keyboard, check the phone size (and dark mode, if there is one), run the project's tests.
 
@@ -34,7 +34,7 @@ Report what changed per screen, and list separately anything you noticed but did
 | 6 | Emoji are not icons | One icon set, one size, one stroke. No ✓ ★ → typed as characters |
 | 7 | No fake life | No pulsing "live" dot unless something is live |
 | 8 | No invented numbers | Every figure comes from data. No made-up trends or "trusted by" counts |
-| 9 | Plain words | Say what it does, not "powered by AI" or "seamless" |
+| 9 | Plain words | Say what it does, not "powered by AI" or "seamless". If the sentence works without "elevate" or "cutting-edge", delete the word |
 | 10 | Never a modal over a modal | Success is a short toast. Dialogs are for decisions |
 
 ## Align
@@ -43,12 +43,12 @@ Report what changed per screen, and list separately anything you noticed but did
 |---|------|---------|
 | 11 | One gutter | The same gap between cards, horizontally and vertically (16px works) |
 | 12 | One inner padding | Every card uses the same inset, and so does the page margin (24px works) |
-| 13 | One left edge | Top bar, page title and first card start at the same x, on every page |
+| 13 | One left edge | Top bar, page title and first card start at the same x, on every page, and the content keeps one width. In a form, title, labels, fields and button share that edge |
 | 14 | Rows end together | Cards side by side share top and bottom. Let the chart fill the spare height |
 | 15 | A short radius scale | At most five: tag, control, inner box, card, pill. All cards match |
 | 16 | One sidebar inset | Logo, icons, section labels and avatar share one line; so do all the labels |
 | 17 | A short type scale | About six sizes. Sentence case. Bold only for the thing you look for first |
-| 18 | One accent color | It marks the main action and the current page. Neutrals do the rest |
+| 18 | One accent color | It marks the main action and the current page. Neutrals do the rest: no color per row, category or icon unless it tells you something |
 | 53 | Center by eye | An icon that measures centered can look off (a play triangle, an arrow). Nudge the icon, never the box |
 | 54 | Headings break evenly | `text-wrap: balance` on headings, so no word is left alone |
 | 55 | Space shows what belongs together | Inside a card, a label sits closer to its own field than to the next group |
@@ -63,8 +63,9 @@ Put these in design tokens (`--gutter`, `--card-pad`, `--radius-*`, `--shadow-*`
 | 20 | Compare only what compares | A half-finished month against a full one is a false drop. Compare rates, or say "8 this month" |
 | 21 | One axis per chart | Two scales make heights meaningless. Plot series that share a unit; show exact values on hover |
 | 22 | Numbers line up | Right-aligned, tabular figures, never broken over two lines. Drop decimals only where cents don't matter |
-| 23 | The whole row is clickable | One real link per row, stretched over it, so keyboard and screen readers still work |
+| 23 | The whole row is clickable | One real link per row, stretched over it, so keyboard and screen readers still work. The row gets a quiet background on hover |
 | 24 | Buttons name the action | "Save reminder", not "OK" or "Submit" |
+| 66 | One format per kind | Dates in a list are all written the same way, and so are amounts: not "Jan 4", "01/05/27" and "Friday" together, nor "$1.4k" beside "$980.00" |
 
 ## Refine
 
@@ -127,9 +128,12 @@ Skip by default: text that decodes letter by letter, rolling digits, staggered e
 
 | # | Rule | Do this |
 |---|------|---------|
-| 47 | No card inside a card | Separate with space or one divider |
+| 47 | No card inside a card | Separate with space or one divider. No outline around each row or value either |
 | 48 | No icon tiles | Drop the tinted box with an icon on every card or heading |
 | 49 | No template layout | No rows of identical feature cards. Long text is left-aligned, not centered |
+| 63 | No drawn photos | A place, product or person needs a real photo, not a gradient scene or an SVG drawing. If there is none, use a plain placeholder and say so |
+| 64 | No sparkles icon | An AI feature is named by what it does: "Summarize", "Shorten". No stars or magic wand beside it |
+| 65 | One primary button | One filled button per view, for the main action. The others are quiet |
 
 ## Theme, formats and speed
 

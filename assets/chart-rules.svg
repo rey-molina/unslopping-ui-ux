@@ -1,28 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="308" viewBox="0 0 420 308" role="img" aria-label="62 rules: Delete the noise 13, Refine the interaction 13, Align to one grid 11, Show data honestly 6, Forms 6, States 5, Access 5, Theme, formats, speed 3" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="308" viewBox="0 0 420 308" role="img" aria-label="66 rules: Delete the noise 16, Refine the interaction 13, Align to one grid 11, Show data honestly 7, Forms 6, States 5, Access 5, Theme, formats, speed 3" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
 <rect x=".5" y=".5" width="419" height="307" rx="12" fill="#fff" stroke="#e7e5ef"/>
-<text x="20" y="32" font-size="16" fill="#1f1b2e" font-weight="600" text-anchor="start">62 rules, by what they cover</text>
+<text x="20" y="32" font-size="16" fill="#1f1b2e" font-weight="600" text-anchor="start">66 rules, by what they cover</text>
 <text x="20" y="74" font-size="14" fill="#1f1b2e" font-weight="400" text-anchor="start">Delete the noise</text>
-<path d="M190 63h191q4 0 4 4v6q0 4 -4 4h-191z" fill="#6d28d9"/>
-<text x="391" y="74" font-size="13" fill="#1f1b2e" font-weight="600" text-anchor="start">13</text>
+<path d="M190 63h188q4 0 4 4v6q0 4 -4 4h-188z" fill="#6d28d9"/>
+<text x="388" y="74" font-size="13" fill="#1f1b2e" font-weight="600" text-anchor="start">16</text>
 <text x="20" y="104" font-size="14" fill="#1f1b2e" font-weight="400" text-anchor="start">Refine the interaction</text>
-<path d="M190 93h191q4 0 4 4v6q0 4 -4 4h-191z" fill="#6d28d9"/>
-<text x="391" y="104" font-size="13" fill="#1f1b2e" font-weight="600" text-anchor="start">13</text>
+<path d="M190 93h152q4 0 4 4v6q0 4 -4 4h-152z" fill="#6d28d9"/>
+<text x="352" y="104" font-size="13" fill="#1f1b2e" font-weight="600" text-anchor="start">13</text>
 <text x="20" y="134" font-size="14" fill="#1f1b2e" font-weight="400" text-anchor="start">Align to one grid</text>
-<path d="M190 123h161q4 0 4 4v6q0 4 -4 4h-161z" fill="#6d28d9"/>
-<text x="361" y="134" font-size="13" fill="#1f1b2e" font-weight="600" text-anchor="start">11</text>
+<path d="M190 123h128q4 0 4 4v6q0 4 -4 4h-128z" fill="#6d28d9"/>
+<text x="328" y="134" font-size="13" fill="#1f1b2e" font-weight="600" text-anchor="start">11</text>
 <text x="20" y="164" font-size="14" fill="#1f1b2e" font-weight="400" text-anchor="start">Show data honestly</text>
-<path d="M190 153h86q4 0 4 4v6q0 4 -4 4h-86z" fill="#6d28d9"/>
-<text x="286" y="164" font-size="13" fill="#1f1b2e" font-weight="600" text-anchor="start">6</text>
+<path d="M190 153h80q4 0 4 4v6q0 4 -4 4h-80z" fill="#6d28d9"/>
+<text x="280" y="164" font-size="13" fill="#1f1b2e" font-weight="600" text-anchor="start">7</text>
 <text x="20" y="194" font-size="14" fill="#1f1b2e" font-weight="400" text-anchor="start">Forms</text>
-<path d="M190 183h86q4 0 4 4v6q0 4 -4 4h-86z" fill="#6d28d9"/>
-<text x="286" y="194" font-size="13" fill="#1f1b2e" font-weight="600" text-anchor="start">6</text>
+<path d="M190 183h68q4 0 4 4v6q0 4 -4 4h-68z" fill="#6d28d9"/>
+<text x="268" y="194" font-size="13" fill="#1f1b2e" font-weight="600" text-anchor="start">6</text>
 <text x="20" y="224" font-size="14" fill="#1f1b2e" font-weight="400" text-anchor="start">States</text>
-<path d="M190 213h71q4 0 4 4v6q0 4 -4 4h-71z" fill="#6d28d9"/>
-<text x="271" y="224" font-size="13" fill="#1f1b2e" font-weight="600" text-anchor="start">5</text>
+<path d="M190 213h56q4 0 4 4v6q0 4 -4 4h-56z" fill="#6d28d9"/>
+<text x="256" y="224" font-size="13" fill="#1f1b2e" font-weight="600" text-anchor="start">5</text>
 <text x="20" y="254" font-size="14" fill="#1f1b2e" font-weight="400" text-anchor="start">Access</text>
-<path d="M190 243h71q4 0 4 4v6q0 4 -4 4h-71z" fill="#6d28d9"/>
-<text x="271" y="254" font-size="13" fill="#1f1b2e" font-weight="600" text-anchor="start">5</text>
+<path d="M190 243h56q4 0 4 4v6q0 4 -4 4h-56z" fill="#6d28d9"/>
+<text x="256" y="254" font-size="13" fill="#1f1b2e" font-weight="600" text-anchor="start">5</text>
 <text x="20" y="284" font-size="14" fill="#1f1b2e" font-weight="400" text-anchor="start">Theme, formats, speed</text>
-<path d="M190 273h41q4 0 4 4v6q0 4 -4 4h-41z" fill="#6d28d9"/>
-<text x="241" y="284" font-size="13" fill="#1f1b2e" font-weight="600" text-anchor="start">3</text>
+<path d="M190 273h32q4 0 4 4v6q0 4 -4 4h-32z" fill="#6d28d9"/>
+<text x="232" y="284" font-size="13" fill="#1f1b2e" font-weight="600" text-anchor="start">3</text>
 </svg>

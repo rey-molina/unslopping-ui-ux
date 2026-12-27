@@ -38,13 +38,13 @@ These numbers come from the bundled scripts run on the two example pages. They s
 
 ## What it can do
 
-<img src="assets/chart-rules.svg" alt="62 rules: delete 13, refine 13, align 11, data 6, forms 6, states 5, access 5, theme and speed 3" width="420">
+<img src="assets/chart-rules.svg" alt="66 rules: delete 16, refine 13, align 11, data 7, forms 6, states 5, access 5, theme and speed 3" width="420">
 
 | Area (rules) | What you get |
 |--------------|--------------|
-| **Delete the noise** (1-10, 47-49) | A screen that says less: no glows, eyebrow labels, emoji icons or cards inside cards |
+| **Delete the noise** (1-10, 47-49, 63-65) | A screen that says less: no glows, eyebrow labels, sparkles icons or cards inside cards |
 | **Align to one grid** (11-18, 53-55) | Even spacing and corners: one gutter, one inner padding, one left edge |
-| **Show data honestly** (19-24) | Numbers you can trust: no half-month comparisons, one axis per chart |
+| **Show data honestly** (19-24, 66) | Numbers you can trust: no half-month comparisons, one axis per chart, one date format |
 | **Refine the interaction** (25-34, 56-58) | Motion that explains: menus grow from their button, errors point at the field |
 | **States** (35-38, 59) | No dead ends: empty, loading and error screens say what to do next |
 | **Forms** (39-42, 60-61) | Less retyping: visible labels, right keyboard, nothing lost on a failed submit |
@@ -90,7 +90,7 @@ Then ask your agent something like "unslop this dashboard". In Claude Code you c
 > [!TIP]
 > **Risk score: 7/100, "safe"** (lower is better)
 >
-> Scanned with [SkillSpector](https://github.com/NVIDIA/skillspector), NVIDIA's open-source scanner for agent skills, on 26 December 2026 (v2.13.9, static scan).
+> Scanned with [SkillSpector](https://github.com/NVIDIA/skillspector), NVIDIA's open-source scanner for agent skills, on 27 December 2026 (v2.13.9, static scan).
 
 It raised one medium finding: the skill does not declare which tools it uses. `scan.py` reads the files in the folder you give it and writes nothing. Neither script goes online or runs other commands.
 
@@ -104,7 +104,7 @@ skillspector scan https://github.com/rey-molina/unslopping-ui-ux --no-llm
 
 | File | What it does |
 |------|--------------|
-| `SKILL.md` | The workflow and all 62 rules |
+| `SKILL.md` | The workflow and all 66 rules |
 | `scripts/scan.py` | Lists decoration in your code and counts radii, gaps and text sizes. Python 3, nothing to install |
 | `scripts/measure-layout.js` | Paste it in the browser console to measure gaps, corners and alignment on the page |
 | `examples/before.html`, `after.html` | The same dashboard, before and after |
@@ -127,6 +127,8 @@ The first rules are paraphrased from these videos and adjusted while fixing a re
 - [25 UI details](https://x.com/guanmo_ai/status/2136382942633209987), shared by @guanmo_ai, made by Luckforest
 
 Rules 53-62, and additions to 36, 51 and 52, are adapted from [17 more UI details](https://x.com/the_luckforest/status/2136854435271692576) by Luckforest.
+
+Rules 63-66, and additions to 9, 13, 18, 23 and 47, are adapted from [How to unslop your UI, part 3](https://x.com/gkurttech/status/2137095387035128179) by @gkurttech.
 
 Rules 35-52 draw on:
 

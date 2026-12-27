@@ -20,8 +20,9 @@ RULES = {
     'colored left border (rule 2)': r'border-left(?:-width)?:\s*[2-9]px|\bborder-l-(?:2|4|8)\b',
     'eyebrow label (rule 3)': r'class(?:Name)?="[^"]*\beyebrow\b|\buppercase\b[^"\n]*\btracking-|\btracking-[^"\n]*\buppercase\b',
     'emoji or typed symbol (rule 6)': '[\U0001F300-\U0001FAFF\u2605\u2713\u2714\u2715\u2716\u26A0\u26A1\u2728]',
+    'sparkles icon (rule 64)': r'<Sparkles?(?:Icon)?\b|\b(?:lucide|icon|fa|bi|ph|tabler|heroicons?)[\w:-]*[-:]sparkles?\b',
     'pulsing element (rule 7)': r'\banimate-ping\b|^(?![^\n]*skeleton)[^\n]*\banimate-pulse\b|animation:(?=[^;}]*\b(?:pulse|ping)\b)(?=[^;}]*\binfinite\b)(?![^;}]*skeleton)|animation-name:[^;}]*\b(?:pulse|ping)\b',
-    'marketing copy (rule 9)': r'(?i)\b(?:seamless(?:ly)?|supercharge|effortless(?:ly)?|powered by ai|unlock the power|next-level)\b',
+    'marketing copy (rule 9)': r'(?i)\b(?:seamless(?:ly)?|supercharge|effortless(?:ly)?|powered by ai|unlock the power|next-level|cutting-edge|game-chang(?:ing|er)|elevate your)\b',
     'vague button (rule 24)': r'(?i)<button\b[^>]*>\s*(?:ok|submit|click here|go|yes|no)\s*</button>',
 }
 # what -> (pattern for the values, most that should be in use)
